@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | Pickora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <button class="back-arrow" id="backButton" aria-label="Go back">‹</button>
+
+        <a href="index.html" class="logo">
+            <img src="images/Pickoro-logo.jpeg" alt="Pickora Logo">
+            <span>Pickora</span>
+        </a>
+    </div>
+</header>
+
+<main class="product-page">
+    <h1>My Pickora Cart</h1>
+    <div id="cartItems"></div>
+</main>
+
+<script>
+
+// Back button
+document.getElementById("backButton").addEventListener("click", () => {
+    if (document.referrer && new URL(document.referrer).origin === location.origin) {
+        history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+});
+
+// Display cart products
+function displayCart() {
+    const cart = JSON.parse(localStorage.getItem("pickoraCart") || "[]");
+    const container = document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h2>Your Cart is Empty</h2>
+                <p>Looks like you haven't added anything yet.</p>
+                <a href="index.html" class="cart-btn">Explore Products</a>
+            </div>
+        `;
+        return;
+    }
+
+    cart.forEach((product, index) => {
+        const card = document.createElement("div");
+        card.className = "related-card";
+        card.style.cursor = "pointer";
+
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p>${product.description || ""}</p>
+            <button class="cart-btn">Remove</button>
+        `;
+
+        // Open selected product
+        card.addEventListener("click", () => {
+            const query = new URLSearchParams({
+                name: product.name,
+                description: product.description || "",
+                image: product.image || ""
+            });
+
+            window.location.href = "product.html?" + query.toString();
+        });
+
+        // Remove product from cart
+        card.querySelector("button").addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            cart.splice(index, 1);
+            localStorage.setItem("pickoraCart", JSON.stringify(cart));
+            displayCart();
+        });
+
+        container.appendChild(card);
+    });
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

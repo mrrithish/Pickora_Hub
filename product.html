@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product | Pickora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <button class="back-arrow" id="backButton" aria-label="Go back">‹</button>
+
+        <a href="index.html" class="logo">
+            <img src="images/Pickoro-logo.jpeg" alt="Pickora Logo">
+            <span>Pickora</span>
+        </a>
+    </div>
+
+    <div class="header-actions">
+        <a href="cart.html" class="icon-btn">🛒 Cart</a>
+    </div>
+</header>
+
+<main class="product-page">
+
+    <section class="product-main">
+        <img id="detailImage" class="main-product-image" src="" alt="Product">
+
+        <div class="product-actions">
+            <h1 id="detailName">Product Name</h1>
+
+            <button class="amazon-btn" id="viewAmazon">
+                View on Amazon
+            </button>
+
+            <button class="cart-btn" id="addToCart">
+    Add to Cart
+</button>
+
+<div id="cartMessage" class="cart-message">
+    <span>✓ Added to Cart!</span>
+    <a href="cart.html">View Cart</a>
+</div>
+        </div>
+    </section>
+
+    <section class="description-section">
+        <h2>Product Description</h2>
+        <p id="detailDescription"></p>
+    </section>
+
+    <section class="related-section">
+        <h2>More products you may like</h2>
+        <div id="relatedProducts" class="related-grid"></div>
+    </section>
+
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+// Load product name
+document.getElementById("detailName").textContent =
+    params.get("name") || "Product";
+
+// Load product description
+document.getElementById("detailDescription").textContent =
+    params.get("description") || "Discover this product on Pickora.";
+
+// Load product image
+const productImage = params.get("image");
+
+if (productImage) {
+    document.getElementById("detailImage").src = productImage;
+}
+
+// Back button
+document.getElementById("backButton").addEventListener("click", () => {
+    if (history.length > 1) {
+        history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+});
+
+// Display related products
+const allProducts = JSON.parse(
+    localStorage.getItem("pickoraProducts") || "[]"
+);
+
+const currentName = params.get("name");
+
+const related = allProducts.filter(
+    product => product.name !== currentName
+);
+
+const relatedContainer = document.getElementById("relatedProducts");
+
+
+related.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "related-card";
+
+    card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <button class="cart-btn">View Product</button>
+    `;
+
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", () => {
+        const query = new URLSearchParams({
+            name: product.name,
+            description: product.description || "",
+            image: product.image || ""
+        });
+
+        window.location.href = "product.html?" + query.toString();
+    });
+
+    relatedContainer.appendChild(card);
+});
+
+
+// Temporary button actions
+
+document.getElementById("addToCart").addEventListener("click", () => {
+    const cart = JSON.parse(localStorage.getItem("pickoraCart") || "[]");
+
+    const product = {
+        name: params.get("name"),
+        image: params.get("image"),
+        description: params.get("description")
+    };
+
+    const alreadyAdded = cart.some(item => item.name === product.name);
+
+    if (!alreadyAdded) {
+        cart.push(product);
+        localStorage.setItem("pickoraCart", JSON.stringify(cart));
+    }
+
+    const message = document.getElementById("cartMessage");
+
+    message.querySelector("span").textContent = alreadyAdded
+        ? "✓ Already in your Cart!"
+        : "✓ Added to Cart!";
+
+    message.classList.add("show");
+
+    clearTimeout(window.cartMessageTimer);
+
+    window.cartMessageTimer = setTimeout(() => {
+        message.classList.remove("show");
+    }, 4000);
+});
+
+document.getElementById("viewAmazon").addEventListener("click", () => {
+    alert("Login is required before visiting Amazon.");
+});
+</script>
+
+</body>
+</html>

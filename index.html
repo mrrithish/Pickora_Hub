@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pickora | Discover • Explore • Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+    <img src="images/Pickoro-logo.jpeg" alt="Pickora Logo">
+     <span>Pickora</span>
+</a>
+
+        <div class="header-actions">
+           <a href="cart.html" class="icon-btn">🛒 Cart</a> 
+
+           <a href="login.html" class="icon-btn">Login</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SEARCH -->
+        <section class="search-section">
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search for products..."
+                >
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories-section">
+            <h2>Explore Categories</h2>
+
+            <div class="categories-list">
+                <button class="category active" data-category="For you">For you</button>
+                <button class="category" data-category="Fashion">Fashion</button>
+                <button class="category" data-category="Beauty">Beauty</button>
+                <button class="category" data-category="Mobiles">Mobiles</button>
+                <button class="category" data-category="Electronics">Electronics</button>
+                <button class="category" data-category="Everyday finds">Everyday finds</button>
+                <button class="category" data-category="Appliances">Appliances</button>
+                <button class="category" data-category="Furniture">Furniture</button>
+                <button class="category" data-category="Toys">Toys</button>
+                <button class="category" data-category="Children's">Children's</button>
+                <button class="category" data-category="Books">Books</button>
+            </div>
+        </section>
+
+        <!-- TODAY'S OFFERS -->
+        <section class="offers-section">
+            <h2>Today's Offers ✨</h2>
+            <p>Discover interesting finds and handpicked products.</p>
+            <div id="offersContainer" class="offers-container">
+                <!-- Offer products will appear here -->
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products-section">
+            <div class="section-heading">
+                <h2>Products</h2>
+                <span>Discover your favourites</span>
+            </div>
+
+            <div id="productGrid" class="product-grid">
+                <!-- Products will load here -->
+            </div>
+
+            <div id="loadingMessage" class="loading-message">
+                Discovering more products...
+            </div>
+
+            <div id="scrollSentinel"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Pickora</h2>
+        <p>Discover • Explore • Shop</p>
+
+        <div class="social-links">
+            <a href="#" target="_blank">Instagram</a>
+            <a href="#" target="_blank">Pinterest</a>
+        </div>
+
+        <p class="disclaimer">
+            As an Amazon Associate, we may earn from qualifying purchases.
+        </p>
+    </footer>
+
+</body>
+</html>
