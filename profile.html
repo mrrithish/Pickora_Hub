@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Pickora</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-picture-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        #avatarPreview {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e7eedf;
+            display: block;
+            margin: 0 auto 12px;
+            border: 3px solid #dce8d2;
+        }
+
+        #avatarInput {
+            max-width: 100%;
+            margin: 10px auto;
+        }
+
+        #avatarMessage {
+            font-size: 12px;
+            color: #777;
+        }
+
+        #profileMessage {
+            text-align: center;
+            margin-top: 15px;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        #saveProfile:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-left">
+
+        <button
+            type="button"
+            class="back-arrow"
+            onclick="window.location.href='index.html'"
+        >
+            ‹
+        </button>
+
+        <a href="index.html" class="logo">
+            <img src="images/Pickoro-logo.jpeg" alt="Pickora Logo">
+            <span>Pickora</span>
+        </a>
+
+    </div>
+</header>
+
+<main class="auth-container">
+
+    <div class="auth-card profile-card">
+
+        <h1 id="pageTitle">Complete Your Profile</h1>
+
+        <p id="pageDescription">
+            Welcome to Pickora! Please provide your details.
+        </p>
+
+        <form id="profileForm">
+
+            <!-- PROFILE PICTURE -->
+
+            <div class="profile-picture-section">
+
+                <img
+                    id="avatarPreview"
+                    src="images/default-avatar.png"
+                    alt="Profile picture preview"
+                >
+
+                <label for="avatarInput">
+                    Profile Picture (Optional)
+                </label>
+
+                <input
+                    type="file"
+                    id="avatarInput"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <p id="avatarMessage">
+                    Choose a JPG, PNG or WebP image (maximum 5 MB).
+                </p>
+
+            </div>
+
+            <!-- PERSONAL DETAILS -->
+
+            <label for="fullName">Full Name</label>
+            <input
+                type="text"
+                id="fullName"
+                required
+                maxlength="100"
+            >
+
+            <label for="email">Google Email</label>
+            <input
+                type="email"
+                id="email"
+                readonly
+            >
+
+            <label for="phone">Mobile Number</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter mobile number"
+                required
+                maxlength="20"
+            >
+
+            <label for="country">Country</label>
+            <input
+                type="text"
+                id="country"
+                value="India"
+                required
+            >
+
+            <label for="dob">Date of Birth</label>
+            <input
+                type="date"
+                id="dob"
+            >
+
+            <!-- DELIVERY ADDRESS -->
+
+            <label for="houseAddress">House / Building</label>
+            <input
+                type="text"
+                id="houseAddress"
+                required
+                maxlength="200"
+            >
+
+            <label for="street">Street</label>
+            <input
+                type="text"
+                id="street"
+                required
+                maxlength="200"
+            >
+
+            <label for="city">City</label>
+            <input
+                type="text"
+                id="city"
+                required
+                maxlength="100"
+            >
+
+            <label for="state">State</label>
+            <input
+                type="text"
+                id="state"
+                required
+                maxlength="100"
+            >
+
+            <label for="postalCode">PIN / Postal Code</label>
+            <input
+                type="text"
+                id="postalCode"
+                required
+                maxlength="15"
+            >
+
+            <button
+                type="submit"
+                class="amazon-btn"
+                id="saveProfile"
+            >
+                Save Profile & Continue
+            </button>
+
+            <p id="profileMessage" role="status"></p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script type="module">
+
+import {
+    createClient
+} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+
+// SUPABASE CONFIGURATION
+
+const supabaseUrl =
+    "https://qydmxucaonlmffcheebd.supabase.co";
+
+const supabaseKey =
+    "sb_publishable_TuQjnOziBLolijMQr6V9dg_8yWzOb9P";
+
+const supabase = createClient(
+    supabaseUrl,
+    supabaseKey
+);
+
+
+// VARIABLES
+
+let currentUser = null;
+let currentAvatarUrl = null;
+let previewObjectUrl = null;
+
+const avatarInput =
+    document.getElementById("avatarInput");
+
+const avatarPreview =
+    document.getElementById("avatarPreview");
+
+const message =
+    document.getElementById("profileMessage");
+
+const saveButton =
+    document.getElementById("saveProfile");
+
+const editMode =
+    new URLSearchParams(window.location.search)
+    .get("edit") === "1";
+
+
+// LOAD CUSTOMER PROFILE
+
+async function loadProfile() {
+
+    try {
+
+        const {
+            data,
+            error
+        } = await supabase.auth.getUser();
+
+        if (error || !data.user) {
+
+            window.location.href = "login.html";
+            return;
+
+        }
+
+        currentUser = data.user;
+
+
+        // RECORD GOOGLE LOGIN ACTIVITY
+
+        if (
+            sessionStorage.getItem("pickora_login_pending") === "1"
+        ) {
+
+            const {
+                error: activityError
+            } = await supabase
+                .from("login_activity")
+                .insert({
+                    user_id: currentUser.id,
+                    event_type: "login"
+                });
+
+            if (activityError) {
+
+                console.error(
+                    "Login activity error:",
+                    activityError.message
+                );
+
+            } else {
+
+                sessionStorage.removeItem(
+                    "pickora_login_pending"
+                );
+
+            }
+
+        }
+
+
+        // FETCH EXISTING PROFILE
+
+        const {
+            data: profile,
+            error: profileError
+        } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+        if (profileError) {
+            throw profileError;
+        }
+
+
+        // REDIRECT IF PROFILE ALREADY COMPLETE
+
+        if (profile?.is_complete && !editMode) {
+
+            window.location.href = "index.html";
+            return;
+
+        }
+
+
+        // EDIT MODE
+
+        if (editMode) {
+
+            document.getElementById("pageTitle")
+                .textContent = "Edit Your Profile";
+
+            document.getElementById("pageDescription")
+                .textContent =
+                "Update your personal and delivery details.";
+
+            saveButton.textContent = "Update Profile";
+
+        }
+
+
+        // FILL PERSONAL DETAILS
+
+        document.getElementById("fullName").value =
+            profile?.full_name ||
+            currentUser.user_metadata?.full_name ||
+            currentUser.user_metadata?.name ||
+            "";
+
+        document.getElementById("email").value =
+            currentUser.email || "";
+
+
+        if (profile) {
+
+            document.getElementById("phone").value =
+                profile.phone || "";
+
+            document.getElementById("country").value =
+                profile.country || "India";
+
+            // ACTUAL SUPABASE COLUMN: date_of_birth
+
+            document.getElementById("dob").value =
+                profile.date_of_birth || "";
+
+            document.getElementById("houseAddress").value =
+                profile.house_address || "";
+
+            document.getElementById("street").value =
+                profile.street || "";
+
+            document.getElementById("city").value =
+                profile.city || "";
+
+            document.getElementById("state").value =
+                profile.state || "";
+
+            // ACTUAL SUPABASE COLUMN: postal_code
+
+            document.getElementById("postalCode").value =
+                profile.postal_code || "";
+
+            currentAvatarUrl =
+                profile.avatar_url || null;
+
+            if (currentAvatarUrl) {
+
+                avatarPreview.src = currentAvatarUrl;
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Profile loading error:", error);
+
+        message.textContent =
+            "Unable to load profile: " + error.message;
+
+    }
+
+}
+
+loadProfile();
+
+
+// PROFILE PICTURE PREVIEW
+
+avatarInput.addEventListener("change", () => {
+
+    const file = avatarInput.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+
+        alert("Please select a JPG, PNG or WebP image.");
+
+        avatarInput.value = "";
+        return;
+
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        alert("Image must be smaller than 5 MB.");
+
+        avatarInput.value = "";
+        return;
+
+    }
+
+    if (previewObjectUrl) {
+
+        URL.revokeObjectURL(previewObjectUrl);
+
+    }
+
+    previewObjectUrl = URL.createObjectURL(file);
+
+    avatarPreview.src = previewObjectUrl;
+
+});
+
+
+// SAVE / UPDATE PROFILE
+
+document.getElementById("profileForm")
+.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!currentUser) {
+
+        alert("Please sign in with Google again.");
+
+        window.location.href = "login.html";
+        return;
+
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    message.textContent = "";
+
+    try {
+
+        let avatarUrl = currentAvatarUrl;
+
+        const file = avatarInput.files[0];
+
+
+        // UPLOAD NEW PROFILE PICTURE
+
+        if (file) {
+
+            const extension =
+                file.name.split(".").pop().toLowerCase();
+
+            const filePath =
+                `${currentUser.id}/avatar.${extension}`;
+
+            const {
+                error: uploadError
+            } = await supabase.storage
+                .from("profile-pictures")
+                .upload(filePath, file, {
+                    upsert: true,
+                    contentType: file.type
+                });
+
+            if (uploadError) {
+                throw uploadError;
+            }
+
+            const {
+                data: publicData
+            } = supabase.storage
+                .from("profile-pictures")
+                .getPublicUrl(filePath);
+
+            avatarUrl =
+                publicData.publicUrl + "?v=" + Date.now();
+
+        }
+
+
+        // COLLECT PROFILE INFORMATION
+
+        const profile = {
+
+            id: currentUser.id,
+
+            full_name:
+                document.getElementById("fullName")
+                .value.trim(),
+
+            email: currentUser.email,
+
+            phone:
+                document.getElementById("phone")
+                .value.trim(),
+
+            country:
+                document.getElementById("country")
+                .value.trim(),
+
+            // MATCHES YOUR SUPABASE DATABASE
+
+            date_of_birth:
+                document.getElementById("dob").value || null,
+
+            house_address:
+                document.getElementById("houseAddress")
+                .value.trim(),
+
+            street:
+                document.getElementById("street")
+                .value.trim(),
+
+            city:
+                document.getElementById("city")
+                .value.trim(),
+
+            state:
+                document.getElementById("state")
+                .value.trim(),
+
+            // MATCHES YOUR SUPABASE DATABASE
+
+            postal_code:
+                document.getElementById("postalCode")
+                .value.trim(),
+
+            avatar_url: avatarUrl,
+
+            is_complete: true,
+
+            updated_at: new Date().toISOString()
+
+        };
+
+
+        // SAVE TO SUPABASE
+
+        const {
+            error
+        } = await supabase
+            .from("profiles")
+            .upsert(profile, {
+                onConflict: "id"
+            });
+
+        if (error) {
+            throw error;
+        }
+
+
+        message.textContent =
+            "Profile saved successfully!";
+
+        window.location.href = "index.html";
+
+
+    } catch (error) {
+
+        console.error("Profile save error:", error);
+
+        message.textContent =
+            "Unable to save profile: " + error.message;
+
+        saveButton.disabled = false;
+
+        saveButton.textContent =
+            editMode
+                ? "Update Profile"
+                : "Save Profile & Continue";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

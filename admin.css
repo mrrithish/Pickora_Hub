@@ -1,0 +1,692 @@
+
+/* ==========================================
+   PICKORA ADMIN DASHBOARD
+   Premium Green / Charcoal / Cream Theme
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --green: #176b50;
+    --dark-green: #153b30;
+    --light-green: #eaf4ef;
+    --cream: #f8f7f2;
+    --charcoal: #252a27;
+    --text: #333b36;
+    --muted: #777f79;
+    --border: #e3e8e4;
+    --white: #ffffff;
+}
+
+body {
+    background: var(--cream);
+    color: var(--charcoal);
+}
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #163c32, #10251f);
+}
+
+.login-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: var(--green);
+    font-size: 36px;
+}
+
+.login-card > p {
+    text-align: center;
+    margin: 12px 0 30px;
+    color: var(--muted);
+}
+
+.login-card label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: var(--green);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#loginError {
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.admin-header {
+    background: var(--dark-green);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h2 {
+    font-size: 25px;
+}
+
+.admin-header button {
+    background: white;
+    color: var(--dark-green);
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ==========================================
+   MAIN DASHBOARD
+========================================== */
+
+.admin-main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.admin-main > h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.admin-main > p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    border-left: 4px solid var(--green);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   GENERAL ADMIN SECTIONS
+========================================== */
+
+.admin-section {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.admin-section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.admin-section input:not([type="checkbox"]):not([type="file"]) {
+    max-width: 350px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   PRODUCT MANAGEMENT
+========================================== */
+
+.product-management {
+    padding: 35px;
+}
+
+.product-section-heading {
+    margin-bottom: 25px;
+}
+
+.product-section-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.product-section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* PRODUCT UPDATE CARD */
+
+.product-update-card {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    padding: 35px;
+    background: #fcfcfa;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.product-update-card > h3 {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 23px;
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+   IMAGE UPLOAD
+========================================== */
+
+.product-image-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.image-upload-label {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.image-preview-container {
+    width: 100%;
+    max-width: 420px;
+    min-height: 240px;
+    height: auto;
+    padding: 14px;
+    background: #f1f5f1;
+    border: 2px dashed #b7c9bd;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.image-preview-container > img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    padding: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.image-preview-container img[hidden] {
+    display: none;
+}
+
+.image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.image-placeholder-icon {
+    font-size: 45px;
+    color: var(--green);
+    font-weight: 300;
+    margin-bottom: 8px;
+}
+
+.image-placeholder p {
+    font-size: 13px;
+}
+
+.image-preview-container:has(img:not([hidden])) .image-placeholder {
+    display: none;
+}
+
+/* ==========================================
+   MULTIPLE IMAGE GALLERY
+========================================== */
+
+.multi-image-gallery {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.multi-image-item {
+    position: relative;
+    min-width: 0;
+    height: 145px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.multi-image-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+    background: white;
+}
+
+.remove-product-image {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.remove-product-image:hover {
+    background: #991b1b;
+    transform: scale(1.08);
+}
+
+.image-load-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    color: #dc2626;
+    font-size: 12px;
+    text-align: center;
+    background: #fff1f1;
+}
+
+.multi-image-item img[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   IMAGE CONTROLS
+========================================== */
+
+.image-upload-controls {
+    width: 100%;
+    max-width: 420px;
+}
+
+.upload-image-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--green);
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.upload-image-button:hover {
+    background: var(--dark-green);
+}
+
+.image-upload-controls input[type="file"] {
+    display: none;
+}
+
+.image-upload-controls p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 12px;
+}
+
+.image-upload-controls input[type="url"] {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+/* ==========================================
+   PRODUCT FORM FIELDS
+========================================== */
+
+.product-form-group {
+    margin-bottom: 23px;
+}
+
+.product-form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+    margin-bottom: 9px;
+}
+
+.product-form-group input,
+.product-form-group textarea,
+.product-form-group select {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: var(--charcoal);
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.product-form-group input:focus,
+.product-form-group textarea:focus,
+.product-form-group select:focus,
+.image-upload-controls input:focus {
+    border-color: var(--green);
+}
+
+.product-form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+.product-form-group input::placeholder,
+.product-form-group textarea::placeholder {
+    color: #a0a6a1;
+}
+
+/* ==========================================
+   PUBLISH OPTION
+========================================== */
+
+.product-publish-option {
+    padding: 16px;
+    background: var(--light-green);
+    border-radius: 9px;
+    margin: 25px 0;
+}
+
+.product-publish-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+
+.product-publish-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green);
+}
+
+/* ==========================================
+   PRODUCT FORM BUTTONS
+========================================== */
+
+.product-form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.product-form-buttons button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#saveProductBtn {
+    flex: 1;
+    background: var(--green);
+    color: white;
+}
+
+#saveProductBtn:hover {
+    background: var(--dark-green);
+}
+
+#saveProductBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#cancelEditBtn {
+    background: #e9ece9;
+    color: var(--charcoal);
+}
+
+#cancelEditBtn:hover {
+    background: #dce2dc;
+}
+
+/* ==========================================
+   EXISTING PRODUCTS
+========================================== */
+
+.existing-products-section {
+    margin-top: 35px;
+}
+
+.existing-products-section h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--dark-green);
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 14px;
+}
+
+th {
+    background: #f0f6f1;
+    color: var(--green);
+    font-weight: bold;
+}
+
+td {
+    color: #555;
+}
+
+tbody tr:hover {
+    background: #fafbf9;
+}
+
+/* TABLE ACTION BUTTONS */
+
+table button {
+    padding: 8px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 6px;
+    background: var(--green);
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+table button:hover {
+    background: var(--dark-green);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-update-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-header {
+        padding: 17px 20px;
+    }
+
+    .admin-header h2 {
+        font-size: 20px;
+    }
+
+    .admin-main {
+        padding: 25px 15px;
+    }
+
+    .admin-section {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-management {
+        padding: 20px 15px;
+    }
+
+    .product-update-card {
+        padding: 20px 15px;
+    }
+
+    .image-preview-container {
+        min-height: 200px;
+    }
+
+    .multi-image-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .multi-image-item {
+        height: 120px;
+    }
+
+    .product-form-buttons {
+        flex-direction: column;
+    }
+
+    .product-form-buttons button {
+        width: 100%;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+}

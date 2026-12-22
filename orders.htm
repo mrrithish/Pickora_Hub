@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Pickora</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .orders-container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .orders-heading {
+            margin-bottom: 25px;
+        }
+
+        .orders-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .orders-heading p {
+            color: #777;
+        }
+
+        .orders-empty {
+            text-align: center;
+            padding: 55px 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .orders-empty .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .orders-empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .orders-empty p {
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .shop-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #314b25;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .shop-button:hover {
+            background: #23391b;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .order-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #eee;
+            color: #555;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .order-product {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .order-product img {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #f7f7f7;
+        }
+
+        .order-product-info {
+            flex: 1;
+        }
+
+        .order-product-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .order-price {
+            font-weight: bold;
+            color: #314b25;
+        }
+
+        .order-note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 15px;
+        }
+
+        #ordersMessage {
+            text-align: center;
+            padding: 15px;
+            color: #555;
+        }
+
+        @media(max-width: 600px) {
+
+            .orders-container {
+                padding: 15px;
+            }
+
+            .order-product {
+                align-items: flex-start;
+            }
+
+            .order-product img {
+                width: 75px;
+                height: 75px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-left">
+
+        <button
+            type="button"
+            class="back-arrow"
+            onclick="window.location.href='index.html'"
+        >
+            ‹
+        </button>
+
+        <a href="index.html" class="logo">
+
+            <img
+                src="images/Pickoro-logo.jpeg"
+                alt="Pickora Logo"
+            >
+
+            <span>Pickora</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="orders-container">
+
+    <div class="orders-heading">
+
+        <h1>My Orders</h1>
+
+        <p>
+            View your shopping activity and order information.
+        </p>
+
+    </div>
+
+
+    <div id="ordersMessage">
+        Loading your orders...
+    </div>
+
+
+    <div id="ordersList"></div>
+
+
+    <div id="emptyOrders" class="orders-empty" hidden>
+
+        <div class="empty-icon">🛍️</div>
+
+        <h2>No Orders Yet</h2>
+
+        <p>
+            You haven't placed any orders yet.
+            Discover something you love at Pickora!
+        </p>
+
+        <a href="index.html" class="shop-button">
+            Start Shopping
+        </a>
+
+    </div>
+
+
+    <p class="order-note">
+        Note: Amazon purchases are completed on Amazon.
+        Pickora cannot confirm an Amazon purchase or delivery
+        unless verified order information is available.
+    </p>
+
+</main>
+
+
+<script type="module">
+
+import {
+    createClient
+} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+
+const supabaseUrl =
+    "https://qydmxucaonlmffcheebd.supabase.co";
+
+const supabaseKey =
+    "sb_publishable_TuQjnOziBLolijMQr6V9dg_8yWzOb9P";
+
+
+const supabase = createClient(
+    supabaseUrl,
+    supabaseKey
+);
+
+
+const ordersMessage =
+    document.getElementById("ordersMessage");
+
+const emptyOrders =
+    document.getElementById("emptyOrders");
+
+const ordersList =
+    document.getElementById("ordersList");
+
+
+// CHECK CUSTOMER LOGIN
+
+async function loadOrders() {
+
+    try {
+
+        const {
+            data,
+            error
+        } = await supabase.auth.getUser();
+
+        if (error || !data.user) {
+
+            window.location.href = "login.html";
+            return;
+
+        }
+
+        const user = data.user;
+
+        /*
+          Order history will be connected after
+          the verified order tracking system is created.
+
+          Do not treat Amazon affiliate clicks
+          as confirmed purchases.
+        */
+
+        ordersMessage.style.display = "none";
+
+        ordersList.innerHTML = "";
+
+        emptyOrders.hidden = false;
+
+    } catch (error) {
+
+        console.error("Orders loading error:", error);
+
+        ordersMessage.textContent =
+            "Unable to load your orders. Please try again.";
+
+    }
+
+}
+
+
+loadOrders();
+
+</script>
+
+</body>
+</html>

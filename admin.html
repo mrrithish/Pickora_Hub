@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pickora | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <script type="module" src="admin.js"></script>
+</head>
+
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin" class="login-container">
+
+        <div class="login-card">
+            <h1>Pickora</h1>
+            <p>Administrator Login</p>
+
+            <form id="adminLoginForm">
+
+                <label for="adminEmail">Admin Email</label>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter admin email"
+                    required
+                >
+
+                <label for="adminPassword">Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit">Login to Dashboard</button>
+
+                <p id="loginError"></p>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDashboard" hidden>
+
+        <header class="admin-header">
+            <h2>Pickora Admin</h2>
+            <button id="logoutBtn">Logout</button>
+        </header>
+
+
+        <main class="admin-main">
+
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your Pickora control centre.</p>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <p id="totalCustomers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Today's Customers</h3>
+                    <p id="todayCustomers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>New Accounts</h3>
+                    <p id="newAccounts">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Affiliate Orders</h3>
+                    <p id="affiliateOrders">Not tracked yet</p>
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER MANAGEMENT -->
+            <section class="admin-section">
+
+                <h2>Customer Management</h2>
+
+                <input
+                    type="search"
+                    id="customerSearch"
+                    placeholder="Search customers..."
+                >
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Joined</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTableBody">
+                            <tr>
+                                <td colspan="6">Loading customers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+
+
+            <!-- CUSTOMER ACTIVITY -->
+            <section class="admin-section">
+
+                <h2>Recent Customer Activity</h2>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Activity</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityTableBody">
+                            <tr>
+                                <td colspan="3">Loading activity...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+
+
+            <!-- PRODUCT MANAGEMENT -->
+            <section class="admin-section product-management">
+
+                <div class="product-section-heading">
+                    <h2>Product Management</h2>
+                    <p>Add and manage products displayed on Pickora.</p>
+                </div>
+
+
+                <!-- PRODUCT UPDATE FORM -->
+                <div class="product-update-card">
+
+                    <h3>Product Update</h3>
+
+                    <form id="productForm">
+
+                        <input
+                            type="hidden"
+                            id="productId"
+                        >
+
+
+                        <!-- CENTRED IMAGE UPLOAD -->
+                        <div class="product-image-section">
+
+                            <label class="image-upload-label">
+                                Product Image
+                            </label>
+
+                            <div id="imagePreviewContainer"
+                                 class="image-preview-container">
+
+                                <img
+                                    id="productImagePreview"
+                                    src=""
+                                    alt="Product preview"
+                                    hidden
+                                >
+
+                                <div class="image-placeholder">
+                                    <span class="image-placeholder-icon">+</span>
+                                    <p>Product image preview</p>
+                                </div>
+
+                            </div>
+
+                            <div class="image-upload-controls">
+
+                                <label for="productImageFile"
+                                       class="upload-image-button">
+                                    Upload from Computer
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="productImageFile"
+                                    accept="image/*"
+                                >
+
+                                <p>Or paste an image URL below</p>
+
+                                <input
+                                    type="url"
+                                    id="productImage"
+                                    placeholder="Paste product image URL"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRICE -->
+                        <div class="product-form-group">
+
+                            <label for="productPrice">
+                                Price (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="productPrice"
+                                placeholder="Enter product price"
+                                min="0"
+                                step="0.01"
+                            >
+
+                        </div>
+
+
+                        <!-- PRODUCT NAME -->
+                        <div class="product-form-group">
+
+                            <label for="productName">
+                                Product Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Enter product name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PRODUCT DESCRIPTION -->
+                        <div class="product-form-group">
+
+                            <label for="productDescription">
+                                Product Description
+                            </label>
+
+                            <textarea
+                                id="productDescription"
+                                rows="5"
+                                placeholder="Write a description about this product..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+                        <div class="product-form-group">
+
+                            <label for="productCategory">
+                                Category
+                            </label>
+
+                            <input
+                                type="text"
+                                id="productCategory"
+                                placeholder="Enter product category"
+                            >
+
+                        </div>
+
+
+                        <!-- AMAZON AFFILIATE LINK -->
+                        <div class="product-form-group">
+
+                            <label for="productAmazon">
+                                Affiliate Link
+                            </label>
+
+                            <input
+                                type="url"
+                                id="productAmazon"
+                                placeholder="Paste Amazon affiliate link"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PUBLISH OPTION -->
+                        <div class="product-publish-option">
+
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="productPublished"
+                                    checked
+                                >
+                                Publish product on Pickora
+                            </label>
+
+                        </div>
+
+
+                        <!-- FORM BUTTONS -->
+                        <div class="product-form-buttons">
+
+                            <button
+                                type="submit"
+                                id="saveProductBtn"
+                            >
+                                Save Product
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelEditBtn"
+                            >
+                                Cancel Edit
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- EXISTING PRODUCTS -->
+                <div class="existing-products-section">
+
+                    <h3>Existing Products</h3>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productTableBody">
+                                <tr>
+                                    <td colspan="5">
+                                        Loading products...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
