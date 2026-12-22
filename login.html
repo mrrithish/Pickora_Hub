@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Pickora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <button type="button" class="back-arrow"
+            onclick="window.location.href='index.html'">
+            ‹
+        </button>
+
+        <a href="index.html" class="logo">
+            <img src="images/Pickoro-logo.jpeg" alt="Pickora Logo">
+            <span>Pickora</span>
+        </a>
+    </div>
+</header>
+
+<main class="auth-container">
+    <div class="auth-card">
+        <h1>Welcome to Pickora!</h1>
+        <p>Discover products you'll love.</p>
+
+        <button type="button" class="amazon-btn" id="googleLogin">
+            Continue with Google
+        </button>
+
+        <p class="login-note">
+            Sign in securely using your Google account.
+        </p>
+    </div>
+</main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabaseUrl = "https://qydmxucaonlmffcheebd.supabase.co";
+const supabaseKey = "sb_publishable_TuQjnOziBLolijMQr6V9dg_8yWzOb9P";
+
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+const googleButton = document.getElementById("googleLogin");
+
+googleButton.addEventListener("click", async () => {
+    googleButton.disabled = true;
+    googleButton.textContent = "Connecting to Google...";
+
+    try {
+        const redirectUrl = new URL("profile.html", window.location.href).href;
+
+        const { error } = await supabase.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: redirectUrl
+            }
+        });
+
+        if (error) throw error;
+
+    } catch (error) {
+        alert("Google login error: " + error.message);
+        googleButton.disabled = false;
+        googleButton.textContent = "Continue with Google";
+    }
+});
+</script>
+
+</body>
+</html>
